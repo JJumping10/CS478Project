@@ -20,18 +20,6 @@ public class Health_Script : MonoBehaviour
         healthBarUI.Set_Health(Health);
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown("i"))
-        {
-            Set_Health(-20f);
-        }
-        if (Input.GetKeyDown("u"))
-        {
-            Set_Health(20f);
-        }
-    }
-
     // The saw calls this
     public void TakeDamage(float amount)
     {
