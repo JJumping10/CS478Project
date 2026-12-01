@@ -14,6 +14,8 @@ public class Health_Script : MonoBehaviour
     {
         startPosition = transform.position;
         startRotation = transform.rotation;
+        
+        healthBarUI = GameObject.Find("Health Bar").GetComponent<Health_Bar_UI>();
 
         Health = MaxHealth;
         healthBarUI.Set_Max_Health(MaxHealth);

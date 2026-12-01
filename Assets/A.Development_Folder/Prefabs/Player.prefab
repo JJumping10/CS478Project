@@ -428,6 +428,7 @@ GameObject:
   - component: {fileID: 5332246965212799407}
   - component: {fileID: 469711547449931942}
   - component: {fileID: 6556557666374530076}
+  - component: {fileID: 6802017052665714415}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -662,7 +663,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   updatedPos: {x: 0, y: 0}
+  gameManager: {fileID: 0}
   itemManager: {fileID: 0}
+--- !u!114 &6802017052665714415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4281913076704524662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcdb1a6a2bcb35b439b4a7ed1c275bca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Scripts::Health_Script
+  Health: 100
+  MaxHealth: 100
+  healthBarUI: {fileID: 0}
 --- !u!1 &4412166501277341383
 GameObject:
   m_ObjectHideFlags: 0
