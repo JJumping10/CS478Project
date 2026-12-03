@@ -33,7 +33,6 @@ public class WeepingCapsuleScript : MonoBehaviour
         if(collision.gameObject.tag == "Player")
         {
             playerScript.RespawnPlayer();//If player touches death barrier, respawn the player
-            gameManager.AddAttempt();
             transform.position = player.transform.position + new Vector3(-7,2.25f,0);//Move enemy back away from the player
         }
     }

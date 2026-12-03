@@ -29,7 +29,6 @@ public class DeathBarrierScript : MonoBehaviour
         if(collision.gameObject.tag == "Player")
         {
             playerScript.RespawnPlayer();//If player touches death barrier, respawn the player
-            gameManager.AddAttempt();
         }
     }
 }

@@ -38,6 +38,7 @@ public class PlayerScript : MonoBehaviour
         transform.rotation = new Quaternion(0,0,0,0);
         Health = 100;
         healthBarUI.Set_Health(Health);
+        gameManager.AddAttempt();
     }
 
     public void TeleportPlayer() {
