@@ -5,6 +5,9 @@ public class PlayerScript : MonoBehaviour
     public Vector2 updatedPos;
     public GameManager gameManager;
     public ItemManager itemManager;
+    public Health_Script healthScript;
+    private Health_Bar_UI healthBarUI;
+    public float Health, MaxHealth;
 
     void Awake()
     {
@@ -16,6 +19,8 @@ public class PlayerScript : MonoBehaviour
         gameManager = GameManager.instance;
         itemManager = GameManager.instance.ItemManager;
         updatedPos = new Vector2(0,0.5f);//Signify spawn
+        healthScript = gameObject.GetComponent<Health_Script>();
+        healthBarUI = GameObject.Find("Health Bar").GetComponent<Health_Bar_UI>();
     }
 
     // Update is called once per frame
@@ -31,6 +36,8 @@ public class PlayerScript : MonoBehaviour
     public void RespawnPlayer() {
         transform.position = updatedPos;    //Respawn to last position saved
         transform.rotation = new Quaternion(0,0,0,0);
+        Health = 100;
+        healthBarUI.Set_Health(Health);
     }
 
     public void TeleportPlayer() {

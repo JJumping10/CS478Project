@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Health_Script : MonoBehaviour
 {
+    public PlayerScript playerScript;
     public float Health, MaxHealth;
 
     [SerializeField]
@@ -20,6 +21,8 @@ public class Health_Script : MonoBehaviour
         Health = MaxHealth;
         healthBarUI.Set_Max_Health(MaxHealth);
         healthBarUI.Set_Health(Health);
+
+        playerScript = GameObject.Find("Player").GetComponent<PlayerScript>();
     }
 
     void Update()
@@ -54,8 +57,9 @@ public class Health_Script : MonoBehaviour
 
     private void Respawn()
     {
-        transform.position = startPosition;
-        transform.rotation = startRotation;
+        // transform.position = startPosition;
+        // transform.rotation = startRotation;
+        playerScript.RespawnPlayer();
 
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         if (rb != null)

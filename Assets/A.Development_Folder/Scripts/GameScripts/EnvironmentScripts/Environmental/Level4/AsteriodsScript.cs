@@ -26,7 +26,17 @@ public class AsteriodsScript : MonoBehaviour
 
     void OnParticleTrigger()//Respawn the player back when hit by asteriod 
     {
-        playerScript.RespawnPlayer();
+        //playerScript.RespawnPlayer();
+        GameObject player = GameObject.Find("Player"); 
+        Health_Script health = player.GetComponentInParent<Health_Script>();
+        health.TakeDamage(20);//Do this amount of damage to player
+        Rigidbody2D playerRb = player.GetComponent<Rigidbody2D>();
+        if (playerRb != null)
+        {
+            Vector2 away = (playerRb.position - (Vector2)transform.position).normalized;
+            Vector2 knockback = (away + Vector2.up * 0.4f).normalized;
+            playerRb.linearVelocity = knockback * 12f;
+        }
     }
 
     void SpecificFollow()

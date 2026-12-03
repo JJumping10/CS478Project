@@ -502,6 +502,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Scripts::TeleportScript
   player: {fileID: 0}
   targetPosition: {x: 263, y: -4.5}
+  canDamage: 1
 --- !u!1 &183396650
 GameObject:
   m_ObjectHideFlags: 0
@@ -79023,11 +79024,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 957584424096282587, guid: e10b328b23c74d947a023760f68b68d7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1
+      value: 293.1
       objectReference: {fileID: 0}
     - target: {fileID: 957584424096282587, guid: e10b328b23c74d947a023760f68b68d7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: -23.7
       objectReference: {fileID: 0}
     - target: {fileID: 957584424096282587, guid: e10b328b23c74d947a023760f68b68d7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -79833,6 +79834,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Scripts::TeleportScript
   player: {fileID: 0}
   targetPosition: {x: 290, y: 13.5}
+  canDamage: 0
 --- !u!212 &1758031883
 SpriteRenderer:
   serializedVersion: 3
