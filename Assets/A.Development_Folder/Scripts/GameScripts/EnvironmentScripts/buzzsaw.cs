@@ -27,28 +27,31 @@ public class BuzzSaw : MonoBehaviour
 
     void TryHit(Collider2D other)
     {
-        Debug.Log("Saw touched: " + other.name);
-
-        if (Time.time < nextHitTime)
-            return;
-
-        Health_Script health = other.GetComponentInParent<Health_Script>();
-        if (health == null)
+        if(other.tag == "Player")
         {
-            Debug.Log("No Health_Script found on " + other.name + " or its parents");
-            return;
-        }
+            Debug.Log("Saw touched: " + other.name);
 
-        nextHitTime = Time.time + hitCooldown;
-        health.TakeDamage(damage);
-        Debug.Log("Saw dealt " + damage + " damage");
+            if (Time.time < nextHitTime)
+                return;
 
-        Rigidbody2D playerRb = other.attachedRigidbody;
-        if (playerRb != null)
-        {
-            Vector2 away = (playerRb.position - (Vector2)transform.position).normalized;
-            Vector2 knockback = (away + Vector2.up * upwardBoost).normalized;
-            playerRb.linearVelocity = knockback * knockbackSpeed;
+            Health_Script health = other.GetComponentInParent<Health_Script>();
+            if (health == null)
+            {
+                Debug.Log("No Health_Script found on " + other.name + " or its parents");
+                return;
+            }
+
+            nextHitTime = Time.time + hitCooldown;
+            health.TakeDamage(damage);
+            Debug.Log("Saw dealt " + damage + " damage");
+
+            Rigidbody2D playerRb = other.attachedRigidbody;
+            if (playerRb != null)
+            {
+                Vector2 away = (playerRb.position - (Vector2)transform.position).normalized;
+                Vector2 knockback = (away + Vector2.up * upwardBoost).normalized;
+                playerRb.linearVelocity = knockback * knockbackSpeed;
+            }            
         }
     }
 }

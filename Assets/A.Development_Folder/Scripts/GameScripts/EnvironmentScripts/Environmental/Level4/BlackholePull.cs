@@ -20,7 +20,6 @@ public class BlackholePull : MonoBehaviour
     {
         if(collision.gameObject.tag == "Player")
         {
-            print("Jum");
             var player = collision.gameObject;
             player.transform.position = Vector2.MoveTowards(player.transform.position, blackhole.transform.position, Time.deltaTime * pullSpeed);
         }

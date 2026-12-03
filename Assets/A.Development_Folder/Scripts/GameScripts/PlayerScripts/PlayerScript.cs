@@ -41,7 +41,8 @@ public class PlayerScript : MonoBehaviour
     }
 
     public void TeleportPlayer() {
-        transform.position = Camera.main.ScreenToWorldPoint(Input.mousePosition);   //teleport player to mouse cursor
+        Vector3 telePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);   //teleport player to mouse cursor
+        transform.position = new Vector3(telePos.x,telePos.y,0);
     }
 
     public void CheatCode()//Gives the player all weapons at once
